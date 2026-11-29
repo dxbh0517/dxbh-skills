@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skills.dxbh.dev/schema/skills.schema.json",
+  "title": "dxbh-skills catalog",
+  "description": "The skills the dxbh-skills hub installs and lists. Display metadata (title, tagline, category, triggers) lives in each skill repo's skill.json, not here.",
+  "type": "object",
+  "required": ["skills"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/skill" }
+    }
+  },
+  "$defs": {
+    "skill": {
+      "type": "object",
+      "required": ["name", "repo", "path", "visibility"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Skill name; matches the SKILL.md frontmatter name and the folder name.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "repo": {
+          "description": "GitHub repository as owner/name.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "path": {
+          "description": "Path of the skill folder inside the repo, relative and without a trailing slash.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"
+        },
+        "visibility": {
+          "description": "public skills are installed by default and shown on the site; private ones only when named.",
+          "enum": ["public", "private"]
+        }
+      }
+    }
+  }
+}

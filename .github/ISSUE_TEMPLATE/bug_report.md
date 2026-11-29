@@ -1,18 +1,17 @@
 ---
 name: Bug report
-about: A skill did the wrong thing or a script failed
+about: The installer or catalog did the wrong thing
 labels: bug
 ---
 
-**Skill:** <!-- e.g. signalbox -->
-**Agent and version:** <!-- e.g. T3 Code x.y, Claude Code x.y, Cursor x.y -->
-**OS:**
+<!-- A problem inside a skill? Open it on that skill's repo, dxbh0517/skill-<name>. -->
 
-**What you asked for**
+**Command run:** <!-- e.g. ./install.sh ship, or the curl one-liner -->
+**OS and shell:**
 
 **What happened**
 
 **What you expected**
 
-**Output / logs**
+**Output**
 <!-- Remove tokens, emails, and private paths before pasting. -->

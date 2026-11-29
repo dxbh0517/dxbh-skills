@@ -1,0 +1,47 @@
+{
+  "$schema": "./schema/skills.schema.json",
+  "skills": [
+    {
+      "name": "signalbox",
+      "repo": "dxbh0517/skill-signalbox",
+      "path": "skills/signalbox",
+      "visibility": "public"
+    },
+    {
+      "name": "ship",
+      "repo": "dxbh0517/skill-ship",
+      "path": "skills/ship",
+      "visibility": "public"
+    },
+    {
+      "name": "pr-triage",
+      "repo": "dxbh0517/skill-pr-triage",
+      "path": "skills/pr-triage",
+      "visibility": "public"
+    },
+    {
+      "name": "council",
+      "repo": "dxbh0517/skill-council",
+      "path": "skills/council",
+      "visibility": "public"
+    },
+    {
+      "name": "feature-audit",
+      "repo": "dxbh0517/skill-feature-audit",
+      "path": "skills/feature-audit",
+      "visibility": "public"
+    },
+    {
+      "name": "design-pass",
+      "repo": "dxbh0517/skill-design-pass",
+      "path": "skills/design-pass",
+      "visibility": "public"
+    },
+    {
+      "name": "responsive-qa",
+      "repo": "dxbh0517/skill-responsive-qa",
+      "path": "skills/responsive-qa",
+      "visibility": "public"
+    }
+  ]
+}
