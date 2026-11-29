@@ -119,7 +119,7 @@ about a skill is copied into this repo by hand. Design decisions are in
 
 - **Mark:** [`public/logo.svg`](public/logo.svg), the dxbh.dev cobalt tile and
   geometric "D" with a small blocky "S" (skills) in the bottom-right notch, like
-  ui.dxbh.dev's "UI" tag, and an amber patch cord between two jacks on the D's stem
+  ui.dxbh.dev's "UI" tag, and an amber patch cord running inside the D's stroke between two jacks
   (also the `app/icon.svg` favicon and the apple touch icon).
 - **Stack:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, shiki and
   marked for content, vitest and Testing Library for units, Playwright for e2e.
