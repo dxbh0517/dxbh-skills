@@ -6,8 +6,8 @@ multi-model orchestration and getting work all the way to merged.
 
 Each skill lives in its own repo, `dxbh0517/skill-<name>`, and works on its
 own. This repo lists them in [`skills.json`](skills.json), installs them,
-and holds the [kit](kit/CONVENTIONS.md) every skill repo follows. A website
-at **skills.dxbh.dev** is coming.
+holds the [kit](kit/CONVENTIONS.md) every skill repo follows, and builds the
+website at **[skills.dxbh.dev](https://skills.dxbh.dev)**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Skills: 7](https://img.shields.io/badge/skills-7-brightgreen.svg)
@@ -15,6 +15,7 @@ at **skills.dxbh.dev** is coming.
 - [Skills](#skills)
 - [Install](#install)
 - [The standard every skill repo follows](#the-standard-every-skill-repo-follows)
+- [Website](#website)
 - [Contributing](#contributing)
 - [Security](#security)
 - [License](#license)
@@ -107,6 +108,53 @@ Display metadata (title, tagline, category, triggers) lives in each repo's
 `skill.json`; the site reads it at build time. The format is defined in
 [schema/skills.schema.json](schema/skills.schema.json) and checked by
 `python3 tools/check_manifest.py`.
+
+## Website
+
+skills.dxbh.dev is the catalog: every public skill with its rendered SKILL.md,
+an install picker, a file browser, the workflow graph, a ⌘K search palette and a
+trigger tester. It is built from each skill repo's files at build time; nothing
+about a skill is copied into this repo by hand. Design decisions are in
+[docs/DESIGN.md](docs/DESIGN.md).
+
+- **Mark:** [`public/logo.svg`](public/logo.svg), a dark slate tile holding a
+  column of three patch jacks, the top and bottom joined by an amber cord and the
+  middle one by a short grey cord (also the `app/icon.svg` favicon and the apple
+  touch icon).
+- **Stack:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, shiki and
+  marked for content, vitest and Testing Library for units, Playwright for e2e.
+  pnpm 10 and Node 26 (`.nvmrc`), the same toolchain as
+  [dxbh-ui](https://github.com/dxbh0517/dxbh-ui).
+- **Static:** every page, OG image, `llms.txt`, `llms-full.txt`, `sitemap.xml` and
+  `robots.txt` is generated at build time; there are no runtime GitHub calls.
+
+```bash
+pnpm install
+pnpm gen            # fetch every public skill from GitHub into content/generated/
+pnpm gen:offline    # or read content/fixtures/ instead (no network)
+pnpm dev            # http://localhost:3000
+pnpm typecheck && pnpm lint && pnpm test
+pnpm build && pnpm test:e2e
+```
+
+`pnpm gen` reads [`skills.json`](skills.json) and, for each public entry, fetches
+`skill.json`, `evals/triggers.json`, `README.md`, `CHANGELOG.md`, the whole
+`skills/<name>/` folder and the latest commit. Private entries never reach the
+site. `pnpm gen --snapshot` also refreshes `content/fixtures/`. `pnpm build` runs
+the fetch first unless `content/generated/catalog.json` is under an hour old.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `https://skills.dxbh.dev` | Canonical origin for metadata, sitemap, OG images and JSON-LD |
+| `GITHUB_TOKEN` | unset | Optional; raises the GitHub API rate limit for `pnpm gen`. Never printed |
+
+**How rebuilds work.** The site redeploys when a skill changes:
+[`.github/workflows/rebuild.yml`](.github/workflows/rebuild.yml) runs on a
+`skill-updated` `repository_dispatch`, daily, or by hand, and calls the Vercel deploy
+hook in the `VERCEL_DEPLOY_HOOK` secret (it skips with a notice when the secret is
+unset). Skill repos send that dispatch on push to main by copying
+[`kit/notify-hub.yml`](kit/notify-hub.yml), which needs a `HUB_DISPATCH_TOKEN`
+secret ([kit/CONVENTIONS.md](kit/CONVENTIONS.md#telling-the-hub-to-rebuild)).
 
 ## Contributing
 

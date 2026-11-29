@@ -1,0 +1,34 @@
+name: Rebuild site
+
+# Redeploys skills.dxbh.dev so it picks up skill repo changes: on a
+# `skill-updated` dispatch from a skill repo (kit/notify-hub.yml), daily, or by hand.
+on:
+  repository_dispatch:
+    types: [skill-updated]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild-site
+  cancel-in-progress: true
+
+jobs:
+  deploy-hook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          SOURCE: ${{ github.event.client_payload.repo || github.event_name }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::VERCEL_DEPLOY_HOOK is not set; skipping the redeploy (source: $SOURCE)."
+            exit 0
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$HOOK")
+          echo "Deploy hook answered $code (source: $SOURCE)."
+          case "$code" in 2*) ;; *) exit 1 ;; esac

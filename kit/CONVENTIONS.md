@@ -99,3 +99,18 @@ first only where T3 Code is what the user is in.
 - `tools/check_skill.py` must pass. CI (`.github/workflows/ci.yml`) on push to main and PRs:
   `python3 tools/check_skill.py` then the tests. Use `actions/checkout@v4`,
   `actions/setup-python@v5` (3.12), `actions/setup-node@v4` (22) only if there is JS.
+
+## Telling the hub to rebuild
+
+skills.dxbh.dev is built from each repo's files at build time, so a push to a skill
+repo only shows up after the site rebuilds. The hub rebuilds daily on its own; to
+show a change within minutes, copy [`kit/notify-hub.yml`](notify-hub.yml) to
+`.github/workflows/notify-hub.yml` in the skill repo. On push to main it sends a
+`skill-updated` `repository_dispatch` to `dxbh0517/dxbh-skills`, whose
+`rebuild.yml` calls the Vercel deploy hook.
+
+It needs one secret in the skill repo, `HUB_DISPATCH_TOKEN`: a fine-grained
+personal access token scoped to the single repository `dxbh0517/dxbh-skills` with
+**Contents: read and write** (the permission `repository_dispatch` requires) and
+nothing else. Without the secret the job prints a notice and passes.
+
