@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-// Same mark as public/logo.svg (dxbh.dev tile and "D" with the "S" tag), light colours on an
+// Same mark as public/logo.svg (dxbh.dev tile and "D" with the "S" tag and patch cord), light colours on an
 // opaque background because iOS fills transparent touch icons with black.
 export default function AppleIcon() {
   return new ImageResponse(
@@ -13,6 +13,11 @@ export default function AppleIcon() {
           <path d="M7 0H29a3 3 0 0 1 3 3V17L17 32H3a3 3 0 0 1-3-3V7Z" fill="#0462d3" />
           <path fillRule="evenodd" d="M6.5 5.5H15.5L21 11V18L15.5 23.5H6.5ZM10 9V20H14L17.5 16.5V12.5L14 9Z" fill="#f8fbfe" />
           <path d="M26.5 26H31.5V27H26.5V28H30.5L31.5 29V30L30.5 31H25.5V30H30.5V29H26.5L25.5 28V27Z" fill="#0462d3" />
+          <path d="M8.25 8.5C17 8.5 17 20.5 8.25 20.5" fill="none" stroke="#f2b33d" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="8.25" cy="8.5" r="1.7" fill="#f2b33d" />
+          <circle cx="8.25" cy="20.5" r="1.7" fill="#f2b33d" />
+          <circle cx="8.25" cy="8.5" r="0.7" fill="#0462d3" />
+          <circle cx="8.25" cy="20.5" r="0.7" fill="#0462d3" />
         </svg>
       </div>
     ),
