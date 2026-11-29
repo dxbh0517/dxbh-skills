@@ -118,6 +118,24 @@ rm -f "$HOME/.claude/skills/alpha"
 bash -s -- alpha < "$INSTALL" >/dev/null
 check "piped install links alpha" link_is "$HOME/.claude/skills/alpha" "$CO/skill-alpha/skills/alpha"
 
+echo "# a missing repo does not stop later skills"
+FH="$WORK/failhome"; mkdir -p "$FH"
+cat > "$WORK/fail.json" <<'JSON'
+{
+  "skills": [
+    {"name": "alpha", "repo": "dxbh0517/skill-alpha", "path": "skills/alpha"},
+    {"name": "ghost", "repo": "dxbh0517/skill-ghost", "path": "skills/ghost"},
+    {"name": "gamma", "repo": "dxbh0517/skill-gamma", "path": "skills/gamma"}
+  ]
+}
+JSON
+rc=0
+out="$(HOME="$FH" DXBH_SKILLS_HOME="$FH/co" DXBH_SKILLS_MANIFEST="$WORK/fail.json" "$INSTALL" 2>&1)" || rc=$?
+check "install exits non-zero when a repo is missing" test "$rc" -ne 0
+check "missing repo reported as fail" grep -q "^fail   dxbh0517/skill-ghost" <<<"$out"
+check "skill before the missing repo installed" link_is "$FH/.agents/skills/alpha" "$FH/co/skill-alpha/skills/alpha"
+check "skill after the missing repo installed" link_is "$FH/.agents/skills/gamma" "$FH/co/skill-gamma/skills/gamma"
+
 echo
 echo "$pass passed, $fail failed"
 [ "$fail" -eq 0 ]

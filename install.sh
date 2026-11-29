@@ -72,6 +72,9 @@ resolve_manifest() {
     [ -n "$src" ] || src="$MANIFEST_URL"
   fi
   case "$src" in
+    http://*) echo "install.sh: warning: manifest fetched over plain http: $src" >&2 ;;
+  esac
+  case "$src" in
     http://*|https://*)
       tmpdir="$(mktemp -d)"
       fetch "$src" "$tmpdir/skills.json" || die "could not download $src"
@@ -127,11 +130,11 @@ sync_repo() { # index
   case "$SYNCED" in *" $dir "*) return 0 ;; esac
   if [ -d "$dir/.git" ]; then
     echo "pull   $repo"
-    git -C "$dir" pull -q --ff-only
+    git -C "$dir" pull -q --ff-only || return 1
   else
     echo "clone  $repo"
     mkdir -p "$SKILLS_HOME"
-    git clone -q --depth 1 "$GIT_BASE/$repo" "$dir"
+    git clone -q --depth 1 "$GIT_BASE/$repo" "$dir" || return 1
   fi
   SYNCED="$SYNCED$dir "
 }
@@ -167,8 +170,10 @@ cmd_install() {
   local idx=() i name failed=0
   if [ "$#" -eq 0 ]; then
     for i in "${!CAT_NAME[@]}"; do
-      [ "${CAT_VIS[$i]}" = "public" ] && idx+=("$i")
+      if [ "${CAT_VIS[$i]}" = "public" ]; then idx+=("$i"); fi
     done
+    # bash 3.2 (macOS) treats "${idx[@]}" on an empty array as unbound under set -u.
+    [ "${#idx[@]}" -gt 0 ] || { echo "no public skills in $MANIFEST"; return 0; }
   else
     for name in "$@"; do
       i="$(index_of "$name")" || die "unknown skill: $name (try --list)"
@@ -176,7 +181,7 @@ cmd_install() {
     done
   fi
   for i in "${idx[@]}"; do
-    sync_repo "$i"
+    sync_repo "$i" || { echo "fail   ${CAT_REPO[$i]}" >&2; failed=1; continue; }
     link_skill "$i" || failed=1
   done
   return "$failed"
@@ -201,10 +206,10 @@ cmd_list() {
 }
 
 cmd_update() {
-  local idx=() i name
+  local idx=() i name failed=0
   if [ "$#" -eq 0 ]; then
     for i in "${!CAT_NAME[@]}"; do
-      [ -d "$(checkout_of "$i")/.git" ] && idx+=("$i")
+      if [ -d "$(checkout_of "$i")/.git" ]; then idx+=("$i"); fi
     done
     [ "${#idx[@]}" -gt 0 ] || { echo "nothing installed under $SKILLS_HOME"; return 0; }
   else
@@ -214,7 +219,10 @@ cmd_update() {
       idx+=("$i")
     done
   fi
-  for i in "${idx[@]}"; do sync_repo "$i"; done
+  for i in "${idx[@]}"; do
+    sync_repo "$i" || { echo "fail   ${CAT_REPO[$i]}" >&2; failed=1; continue; }
+  done
+  return "$failed"
 }
 
 cmd_uninstall() {

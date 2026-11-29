@@ -71,6 +71,12 @@ single-repo layout move over. A real folder with that name is left alone
 and reported as `skip`. `--uninstall` removes only symlinks that point into
 the checkout folder and keeps the checkouts.
 
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `DXBH_SKILLS_HOME` | `~/.local/share/dxbh-skills` | Where skill repos are cloned |
+| `DXBH_SKILLS_MANIFEST` | `skills.json` next to `install.sh`, else the copy on GitHub | Catalog path or URL (`http://` works for local testing but prints a warning) |
+| `DXBH_SKILLS_GIT_BASE` | `https://github.com` | Clone base; repos come from `<base>/<owner>/<name>` |
+
 ### One skill with `npx skills`
 
 ```bash
