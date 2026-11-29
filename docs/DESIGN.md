@@ -11,7 +11,7 @@ records the specifics chosen inside that direction and why.
 The catalog is a switchboard. Every skill is a jack; every `works_with` link in a
 skill's `skill.json` is a patch cord. The workflow graph is drawn as that patch
 panel (rows of jacks, cords looping out to the right), it sits beside the hero, and
-hovering or focusing a skill lights its cords in the signal colour. The same panel
+hovering or focusing a skill lights its cords in the signal colour; on the home page Signalbox, the most connected skill, is lit by default and unlit cords recede to a faint trace. The same panel
 reappears on each skill page with that skill's cords lit ("Where it plugs in").
 
 Why an arc diagram rather than a node-link layout: it is deterministic from the data
@@ -90,3 +90,5 @@ and the middle one by a short grey cord. Nothing like dxbh-ui's cobalt "D" tile.
 Hallmark's `sloplint` static tier (0 FAIL, 0 REFLEX; dismissals and answers are stamped at
 the top of `app/globals.css`), the responsive-qa runner (`docs/qa/`), and the Playwright
 suite in `tests/e2e`.
+
+- Phone panel: below 520px a compact build-time layout (48px rows, tighter arcs) replaces the wide one, because a horizontally scrolling frame hides half the cords behind a swipe while a compact panel shows the whole graph with labels at 12px or more.

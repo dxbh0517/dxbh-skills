@@ -33,17 +33,26 @@ export interface GraphLayout {
 }
 
 export const ROW_HEIGHT = 56;
-const PAD_Y = 28;
-const JACK_X = 196;
-const ARC_BASE = 22;
-const ARC_STEP = 20;
+
+export interface LayoutMetrics {
+  rowHeight: number;
+  padY: number;
+  jackX: number;
+  arcBase: number;
+  arcStep: number;
+}
+
+export const WIDE: LayoutMetrics = { rowHeight: ROW_HEIGHT, padY: 28, jackX: 196, arcBase: 22, arcStep: 20 };
+/** Phone panel: tighter rows and arcs so the viewBox renders near 1:1 or larger, and labels stay at least 12px. */
+export const COMPACT: LayoutMetrics = { rowHeight: 48, padY: 24, jackX: 150, arcBase: 14, arcStep: 11 };
 
 /**
  * Lays skills out as a patch panel: one row per skill (grouped by category, then by
  * how connected it is, then by name) with each works_with link drawn as a cord looping
  * out to the right. Pure and deterministic, so the SVG is identical on every build.
  */
-export function layoutGraph(input: GraphInput[]): GraphLayout {
+export function layoutGraph(input: GraphInput[], m: LayoutMetrics = WIDE): GraphLayout {
+  const { rowHeight: ROW, padY: PAD_Y, jackX: JACK_X, arcBase: ARC_BASE, arcStep: ARC_STEP } = m;
   const names = new Set(input.map((s) => s.name));
   const degree = new Map<string, number>();
   const pairs = new Map<string, { a: string; b: string; count: number }>();
@@ -75,7 +84,7 @@ export function layoutGraph(input: GraphInput[]): GraphLayout {
     title: s.title,
     category: s.category,
     index,
-    y: PAD_Y + index * ROW_HEIGHT,
+    y: PAD_Y + index * ROW,
   }));
   const at = new Map(nodes.map((n) => [n.name, n]));
 
@@ -93,8 +102,20 @@ export function layoutGraph(input: GraphInput[]): GraphLayout {
   const maxSpan = Math.max(1, nodes.length - 1);
   // A cubic with both control points at `reach` peaks at 3/4 of the way out.
   const width = Math.ceil(JACK_X + (ARC_BASE + maxSpan * ARC_STEP) * 0.75 + 16);
-  const height = PAD_Y * 2 + (nodes.length - 1) * ROW_HEIGHT;
-  return { width, height, jackX: JACK_X, rowHeight: ROW_HEIGHT, nodes, edges };
+  const height = PAD_Y * 2 + (nodes.length - 1) * ROW;
+  return { width, height, jackX: JACK_X, rowHeight: ROW, nodes, edges };
+}
+
+/** The skill with the most cords (ties broken by row order): the panel's default lit skill. */
+export function mostConnected(layout: GraphLayout): string | undefined {
+  const deg = new Map<string, number>();
+  for (const e of layout.edges) {
+    deg.set(e.a, (deg.get(e.a) ?? 0) + 1);
+    deg.set(e.b, (deg.get(e.b) ?? 0) + 1);
+  }
+  let best: string | undefined;
+  for (const n of layout.nodes) if (best === undefined || (deg.get(n.name) ?? 0) > (deg.get(best) ?? 0)) best = n.name;
+  return best;
 }
 
 /** Plain-language list of the links, for the graph's text alternative. */

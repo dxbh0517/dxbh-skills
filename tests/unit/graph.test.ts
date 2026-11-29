@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeEdges, layoutGraph, ROW_HEIGHT, type GraphInput } from "@/lib/graph";
+import { COMPACT, describeEdges, layoutGraph, mostConnected, ROW_HEIGHT, type GraphInput } from "@/lib/graph";
 
 const input: GraphInput[] = [
   { name: "ship", title: "Ship", category: "pr-flow", works_with: ["pr-triage", "council", "ghost"] },
@@ -34,6 +34,19 @@ describe("layoutGraph", () => {
       expect(peak).toBeLessThanOrEqual(g.width);
     }
     expect(g.height).toBeGreaterThan(g.nodes[g.nodes.length - 1].y);
+  });
+
+  it("lays out a narrower compact panel with the same rows and cords", () => {
+    const wide = layoutGraph(input);
+    const compact = layoutGraph(input, COMPACT);
+    expect(compact.nodes.map((n) => n.name)).toEqual(wide.nodes.map((n) => n.name));
+    expect(compact.edges.map((e) => e.a + e.b)).toEqual(wide.edges.map((e) => e.a + e.b));
+    expect(compact.width).toBeLessThan(wide.width);
+    expect(compact.rowHeight).toBe(COMPACT.rowHeight);
+  });
+
+  it("picks the most connected skill to light by default", () => {
+    expect(mostConnected(layoutGraph(input))).toBe("ship");
   });
 
   it("describes every link in words", () => {

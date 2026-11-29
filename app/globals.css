@@ -123,8 +123,17 @@ kbd { display: inline-flex; align-items: center; min-width: 1.5em; justify-conte
 .panel-svg .jack-core { fill: var(--color-edge); }
 .panel-svg .cord { fill: none; stroke: var(--color-cord); stroke-width: 2; stroke-linecap: round; transition: stroke var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out); }
 .panel-svg .cord.mutual { stroke-width: 2.5; }
-.panel-svg.has-active .cord { opacity: 0.28; }
+.panel-svg .cord { opacity: 0.55; }
+.panel-svg.has-active .cord { opacity: 0.2; stroke-width: 1.5; }
 .panel-svg.has-active .cord.on { opacity: 1; stroke: var(--color-accent-text); stroke-width: 3; }
+/* Two build-time layouts: the wide one, and a compact one for phones whose labels render at 12px or more. */
+.panel-frame.has-compact .panel-compact { display: none; }
+@media (max-width: 520px) {
+  .panel-frame.has-compact .panel-wide { display: none; }
+  .panel-frame.has-compact .panel-compact { display: block; max-width: 340px; }
+  .panel-svg.panel-compact .cat { font-size: 10px; }
+  .panel-svg.panel-compact .title { font-size: 14px; }
+}
 .panel-svg .node { cursor: pointer; outline: none; }
 .panel-svg .node .hit { fill: transparent; }
 .panel-svg .node:hover .hit, .panel-svg .node.on .hit { fill: var(--color-paper-2); }

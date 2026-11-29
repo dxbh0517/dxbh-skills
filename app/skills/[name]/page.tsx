@@ -48,7 +48,7 @@ export default async function SkillPage({ params }: PageProps<"/skills/[name]">)
   ]
     .map((n) => skills.find((s) => s.name === n))
     .filter((s) => !!s);
-  const { layout, edgeText } = panelFor(skills);
+  const { layout, compact, edgeText } = panelFor(skills);
   const repoUrl = `https://github.com/${skill.repo}`;
   const fm = Object.entries(skill.frontmatter);
 
@@ -161,7 +161,7 @@ export default async function SkillPage({ params }: PageProps<"/skills/[name]">)
           </section>
           <section aria-labelledby="plugs-in">
             <h2 id="plugs-in">Where it plugs in</h2>
-            <PatchPanel layout={layout} edgeText={edgeText} highlight={skill.name} />
+            <PatchPanel layout={layout} compact={compact} edgeText={edgeText} highlight={skill.name} />
           </section>
         </aside>
 

@@ -9,11 +9,19 @@ test.describe("home", () => {
     await expect(cards).toHaveCount(7);
     await expect(page.locator("#skills .category h3").first()).toHaveText("Orchestration");
 
-    const panel = page.locator(".hero .panel-svg");
+    const panel = page.locator(".hero .panel-svg:visible");
+    await expect(panel).toHaveCount(1);
     await expect(panel.locator("a.node")).toHaveCount(7);
-    await panel.locator('a.node[data-node="ship"]').hover();
+    // Signalbox, the most connected skill, is lit before any hover.
     await expect(panel).toHaveClass(/has-active/);
+    await expect(panel.locator('a.node[data-node="signalbox"]')).toHaveClass(/\bon\b/);
+    await panel.locator('a.node[data-node="ship"]').hover();
     expect(await panel.locator("path.cord.on").count()).toBeGreaterThan(0);
+    for (const edge of await panel.locator("path.cord.on").evaluateAll((els) => els.map((e) => e.getAttribute("data-edge")))) {
+      expect(edge).toContain("ship");
+    }
+    await page.mouse.move(0, 0);
+    await expect(panel.locator('a.node[data-node="signalbox"]')).toHaveClass(/\bon\b/);
 
     await page.locator(".hero .edge-list summary").click();
     await expect(page.locator(".hero .edge-list li").first()).toBeVisible();
@@ -21,11 +29,23 @@ test.describe("home", () => {
 
   test("graph nodes are keyboard focusable and link to skill pages", async ({ page }) => {
     await page.goto("/");
-    const node = page.locator('.hero a.node[data-node="council"]');
+    const node = page.locator('.hero .panel-svg:visible a.node[data-node="council"]');
     await node.focus();
-    await expect(page.locator(".hero .panel-svg")).toHaveClass(/has-active/);
+    await expect(node).toHaveClass(/\bon\b/);
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/skills\/council$/);
+  });
+});
+
+test.describe("home on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test("swaps in the compact panel with labels of 12px or more", async ({ page }) => {
+    await page.goto("/");
+    const panel = page.locator(".hero .panel-svg:visible");
+    await expect(panel).toHaveClass(/panel-compact/);
+    const sizes = await panel.locator("text").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+    // A 12px label's glyph box is at least ~12px tall.
+    for (const h of sizes) expect(h).toBeGreaterThanOrEqual(12);
   });
 });
 

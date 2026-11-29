@@ -43,3 +43,10 @@ the theme switch.
 | /nope | 390×844 | chromium | pass | — | localhost-3210-nope-chromium-390.png |
 | /nope | 768×1024 | chromium | pass | — | localhost-3210-nope-chromium-768.png |
 | /nope | 1440×900 | chromium | pass | — | localhost-3210-nope-chromium-1440.png |
+
+## Re-run after the panel fixes (2026-11-29)
+
+`/` re-run with `scripts/run.mjs --mobile-bug` (Chromium) after the panel got a default
+lit skill, receding unlit cords and a compact layout below 520px: pass at 360, 390, 768
+and 1440, no overflow. At 360 and 390 the compact panel renders category labels at about
+13px and titles at about 18px (was ~9px).

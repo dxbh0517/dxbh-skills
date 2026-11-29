@@ -12,7 +12,7 @@ import { countWord } from "@/lib/words";
 
 export default function Home() {
   const skills = getSkills();
-  const { layout, edgeText } = panelFor(skills);
+  const { layout, compact, hub, edgeText } = panelFor(skills);
   const n = countWord(skills.length);
 
   return (
@@ -38,7 +38,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <PatchPanel layout={layout} edgeText={edgeText} />
+          <PatchPanel layout={layout} compact={compact} edgeText={edgeText} highlight={hub} />
         </div>
       </section>
 

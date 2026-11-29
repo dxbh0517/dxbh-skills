@@ -1,12 +1,12 @@
-import { describeEdges, layoutGraph } from "./graph";
+import { COMPACT, describeEdges, layoutGraph, mostConnected } from "./graph";
 import type { Skill } from "./types";
 
 export function panelFor(skills: Skill[]) {
-  const layout = layoutGraph(
-    skills.map((s) => ({ name: s.name, title: s.meta.title, category: s.meta.category, works_with: s.meta.works_with })),
-  );
+  const input = skills.map((s) => ({ name: s.name, title: s.meta.title, category: s.meta.category, works_with: s.meta.works_with }));
+  const layout = layoutGraph(input);
+  const compact = layoutGraph(input, COMPACT);
   const titles = Object.fromEntries(skills.map((s) => [s.name, s.meta.title]));
-  return { layout, edgeText: describeEdges(layout, titles) };
+  return { layout, compact, hub: mostConnected(layout), edgeText: describeEdges(layout, titles) };
 }
 
 /** A few real should-trigger prompts, one per skill, for the tester's example buttons. */
