@@ -211,16 +211,28 @@ async function main() {
 
   const manifest = JSON.parse(await readFile(path.join(ROOT, "skills.json"), "utf8"));
   const entries = publicEntries(manifest);
-  const src = isOffline ? offline(fixtureDir) : github;
+  let src = isOffline ? offline(fixtureDir) : github;
+  let fellBack = false;
 
-  const results = await Promise.all(entries.map((e) => collect(e, src)));
+  let results;
+  try {
+    results = await Promise.all(entries.map((e) => collect(e, src)));
+  } catch (err) {
+    // Shared build IPs get rate-limited by the GitHub API. Ship the committed snapshot
+    // rather than failing the deploy, but say so loudly. Set GITHUB_TOKEN to avoid this.
+    if (isOffline || doSnapshot || process.env.DXBH_GEN_STRICT === "1") throw err;
+    console.warn(`gen: WARNING GitHub fetch failed (${err instanceof Error ? err.message : err}); using committed fixtures`);
+    src = offline(fixtureDir);
+    fellBack = true;
+    results = await Promise.all(entries.map((e) => collect(e, src)));
+  }
   if (doSnapshot && !isOffline) {
     for (let i = 0; i < entries.length; i++) await snapshot(FIXTURE_DIR, entries[i], results[i].skill, results[i].raw);
   }
 
   const catalog: Catalog = {
     generatedAt: new Date().toISOString(),
-    source: isOffline ? "offline" : "github",
+    source: isOffline || fellBack ? "offline" : "github",
     skills: pruneLinks(results.map((r) => r.skill)),
   };
   await mkdir(OUT_DIR, { recursive: true });
