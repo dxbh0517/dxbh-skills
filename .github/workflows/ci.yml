@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate skills.json
+        run: python3 tools/check_manifest.py
+      - name: Shellcheck
+        run: shellcheck install.sh tests/test_install.sh
+      - name: Compile Python
+        run: python3 -m py_compile tools/check_manifest.py kit/check_skill.py
+      - name: Installer tests
+        run: bash tests/test_install.sh
