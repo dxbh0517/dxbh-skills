@@ -72,9 +72,10 @@ test.describe("skill page", () => {
     await expect(page.locator(".prose h3").first()).toBeVisible();
     await expect(page.locator("#changelog")).toBeVisible();
 
-    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
-    expect(ld["@type"]).toBe("SoftwareSourceCode");
-    expect(ld.codeRepository).toBe("https://github.com/dxbh0517/skill-ship");
+    const ldScripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const ld = ldScripts.map((text) => JSON.parse(text)).find((entry) => entry["@type"] === "SoftwareSourceCode");
+    expect(ld).toBeDefined();
+    expect(ld!.codeRepository).toBe("https://github.com/dxbh0517/skill-ship");
   });
 
   test("unknown skills are a 404 in the site's design", async ({ page }) => {
