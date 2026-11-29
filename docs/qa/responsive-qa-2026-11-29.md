@@ -50,3 +50,26 @@ the theme switch.
 lit skill, receding unlit cords and a compact layout below 520px: pass at 360, 390, 768
 and 1440, no overflow. At 360 and 390 the compact panel renders category labels at about
 13px and titles at about 18px (was ~9px).
+
+## Full-range sweep (after the dxbh mark change)
+
+`layout-check.js` from skill-responsive-qa on 9 page types (home, skills index, two skill
+pages, a Markdown file, a Python file, /try, /docs/conventions, 404) at 320, 360, 390, 430,
+600, 768, 900, 1024, 1280, 1440, 1920, 2560, 3440×1440 and 3840 px, before and after a
+scroll, plus the search palette at each width: 126 page × width checks, 0 overflow,
+off-screen, clipped, tall-dialog or sticky-gap findings.
+
+Fixed in this pass:
+
+- **Large monitors:** the layout stayed at its 1440 size inside a 1360 px column, leaving
+  small type in wide margins at 2560+. `html` now zooms by 1.15 / 1.3 / 1.6 from 1800 /
+  2200 / 3000 px wide, each step also gated on viewport height (800 / 1000 / 1400 px) so
+  short wide windows don't get oversized UI. Zoom multiplies `dvh`, so `body`'s min-height
+  and the palette's max-height divide by `--zoom`.
+- **File pages on phones:** "View on GitHub" wrapped onto two lines and was 43 px tall; the
+  meta row now wraps between items, never inside them, and the link is 44 px.
+
+Small-target advisories at desktop widths (≥ 768, no touch) are expected and not fixed.
+Locked in by `tests/e2e/responsive.spec.ts`: no page overflow at 320/390/768/1024, the file
+link at 320, and zoom + short page + palette fit at 1440×900, 1920×1080, 2560×1440,
+3840×2160 and 3840×900. WebKit not run (host libraries missing).
