@@ -1,8 +1,10 @@
 ---
 name: Skill idea
-about: Suggest a new skill or a change to an existing one
+about: Suggest a new skill for the catalog
 labels: enhancement
 ---
+
+<!-- Changes to an existing skill go to its repo, dxbh0517/skill-<name>. -->
 
 **What should the agent be able to do?**
 

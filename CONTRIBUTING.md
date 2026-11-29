@@ -1,33 +1,35 @@
 # Contributing
 
-Thanks for helping. Bug reports, fixes to existing skills, and new skills
-are all welcome.
+Thanks for helping. This repo is the hub: the catalog (`skills.json`), the
+installer (`install.sh`), and the kit every skill repo follows (`kit/`).
+Each skill's own code lives in `dxbh0517/skill-<name>`.
+
+## Where to go
+
+- **A skill did the wrong thing, or you want to change one:** open an issue
+  or PR on that skill's repo (linked from the table in
+  [README.md](README.md)).
+- **The installer, catalog or kit:** open it here.
+- **A new skill:** see below.
 
 ## Reporting a problem
 
 Open an issue with:
 
-- the skill and the agent you used it with (Claude Code, Cursor, T3 Code
-  and version),
-- what you asked for, what the agent did, and what you expected,
+- the skill (if any) and the agent you used (Claude Code, Codex, Cursor,
+  T3 Code and version),
+- what you ran or asked for, what happened, and what you expected,
 - relevant output, with tokens, emails, and private paths removed.
 
 ## Adding a skill
 
-1. Create `skills/<name>/SKILL.md`. Use lowercase kebab-case for `<name>`.
-2. Start it with frontmatter:
-
-   ```yaml
-   ---
-   name: <name>
-   description: What it does and when to use it. Include the phrases users type.
-   ---
-   ```
-
-3. Put the instructions below the frontmatter. Put long tables, templates,
-   and examples in `references/`, and helper scripts in `scripts/`.
-4. Run `./install.sh <name>` and try the skill in a real session.
-5. Add a row to the **Skills** table in [README.md](README.md).
+1. Create a repo `skill-<name>` (lowercase kebab-case) that follows
+   [kit/CONVENTIONS.md](kit/CONVENTIONS.md): `skills/<name>/SKILL.md`,
+   `skill.json`, `evals/triggers.json`, tests, and
+   `tools/check_skill.py` copied verbatim from [kit/](kit/check_skill.py).
+2. Make `python3 tools/check_skill.py` and the tests pass in that repo.
+3. Open a PR here that adds an entry to [`skills.json`](skills.json) and a
+   row to the **Skills** table in [README.md](README.md).
 
 ### What makes a good skill
 
@@ -37,23 +39,23 @@ Open an issue with:
 - **Write steps the agent can follow:** numbered phases, clear exit
   conditions, and defaults for every decision so the agent asks the user
   only when it has to.
-- **Keep `SKILL.md` short.** Everything in it is loaded every time the
-  skill runs. Move rarely needed material into `references/` and link to it.
-- **Scripts use the standard library only.** They must not print, log, or
-  store secrets, and must fail cleanly (report `unknown`, don't crash) when
-  a login or file is missing.
+- **Keep `SKILL.md` short.** Move rarely needed material into
+  `references/` and link to it.
+- **Scripts use the standard library only**, never print or store secrets,
+  and fail cleanly when a login or file is missing.
 - **No personal data:** no real emails, tokens, machine names, or private
-  repo paths in skills or examples.
+  paths.
 
-## Pull requests
+## Pull requests here
 
-- Branch from `main` and keep each PR to one skill or one change.
-- Explain what changed and how you tested it (which agent, what prompt).
-- Before opening, check that scripts still run:
+- Branch from `main` and keep each PR to one change.
+- Explain what changed and how you tested it.
+- Before opening, run what CI runs:
 
   ```bash
-  python3 -m py_compile skills/*/scripts/*.py
-  bash -n install.sh
+  python3 tools/check_manifest.py
+  shellcheck install.sh tests/test_install.sh
+  bash tests/test_install.sh
   ```
 
 By contributing, you agree that your work is released under the

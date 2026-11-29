@@ -1,61 +1,62 @@
-# Skills
+# dxbh-skills
 
-Agent skills for Claude Code, Codex, Cursor, and other agents that read
-`SKILL.md`, focused on multi-model orchestration in
-[T3 Code](https://github.com/pingdotgg/t3code).
+The catalog and installer for dxbh agent skills: skills for Claude Code,
+Codex, Cursor, T3 Code and other agents that read `SKILL.md`, focused on
+multi-model orchestration and getting work all the way to merged.
+
+Each skill lives in its own repo, `dxbh0517/skill-<name>`, and works on its
+own. This repo lists them in [`skills.json`](skills.json), installs them,
+and holds the [kit](kit/CONVENTIONS.md) every skill repo follows. A website
+at **skills.dxbh.dev** is coming.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Skills: 7](https://img.shields.io/badge/skills-7-brightgreen.svg)
-![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)
 
-- [About](#about)
 - [Skills](#skills)
-- [Quick start](#quick-start)
-- [How skills are laid out](#how-skills-are-laid-out)
-- [The signalbox skill](#the-signalbox-skill)
-- [Requirements](#requirements)
-- [Privacy and security](#privacy-and-security)
+- [Install](#install)
+- [The standard every skill repo follows](#the-standard-every-skill-repo-follows)
 - [Contributing](#contributing)
+- [Security](#security)
 - [License](#license)
-
-## About
-
-Coding agents keep getting more capable, but every model draws on a usage
-pool, and the strong models run out first. These skills set out how an
-agent should split up work, which model does each part, and when to stop.
-
-A skill is a folder holding a `SKILL.md`: YAML frontmatter (`name`,
-`description`) followed by Markdown instructions. An agent loads it when a
-request matches its description. Skills can carry reference docs and
-helper scripts, which the agent reads or runs only when needed.
-
-Everything here is plain Markdown and Python from the standard library.
-There is nothing to build and no dependencies to install. `install.sh`
-symlinks each skill into the folders where agents look for skills, so a
-`git pull` updates every agent at once.
 
 ## Skills
 
-| Skill | Trigger phrases | What it does |
-| --- | --- | --- |
-| [signalbox](skills/signalbox/SKILL.md) | "orchestrate", "signalbox", "conductor", "save my usage limits" | Turns the current agent (Claude Code, Codex, Cursor or T3 Code) into a cheap orchestrator. It splits a task into plan, implement, review, CI, PR, and merge phases and sends each phase to the cheapest model with room left, using live Claude Code, Codex and Cursor usage. Replaces `conductor`. |
-| [ship](skills/ship/SKILL.md) | "ship it", "create a PR and merge it", "merge and deploy", "push the migration" | Opens the PR, gets checks green, merges, then runs the repo's post-merge steps from `.ship.md`: deploy, migration on the right database, local container update, upstream PR sync, app build. It verifies each one. `scripts/detect.py` proposes a ship file. |
-| [pr-triage](skills/pr-triage/SKILL.md) | any PR watcher wake-up | Sorts each PR event into noise (deploy-preview bot comments, stale or duplicate events), CI failure, rebase, review finding, green or done, and acts on it. Noise gets no tokens and no message. |
-| [council](skills/council/SKILL.md) | "council", "council review" | Several models from different families review the same work in parallel and score it out of 10. Later rounds review only what changed. It stops when the target is met, only nits remain, scores plateau, or the round cap is reached. |
-| [design-pass](skills/design-pass/SKILL.md) | "improve the design", "use the taste skill", "polish the UI", "taste council" | Picks one or two installed design skills for the surface, audits with screenshots, builds within the project's components and tokens, checks the result with responsive-qa, and can run a multi-model taste review. |
-| [responsive-qa](skills/responsive-qa/SKILL.md) | "overflowing", "not fully visible", "broken on mobile", "still showing on Safari" | Measures overflow, clipped content, oversized dialogs, tap targets and sticky-bar gaps at phone, tablet and desktop widths with `scripts/layout-check.js`. Checks WebKit and confirms the project's own components were reused. |
-| [feature-audit](skills/feature-audit/SKILL.md) | "make sure each feature works", "audit the app", "what's broken" | Builds a feature inventory from routes, APIs, jobs and tables (`scripts/inventory.py`), tests each feature with evidence, fixes small breaks, and reports a pass/broken/partial table. |
+| Skill | What it does |
+| --- | --- |
+| [signalbox](https://github.com/dxbh0517/skill-signalbox) | Turns the current agent into a cheap orchestrator that splits coding work into plan, implement, review, CI and merge phases and sends each phase to the most cost-effective model, using live Claude Code, Codex and Cursor usage. |
+| [ship](https://github.com/dxbh0517/skill-ship) | Takes finished work all the way out: opens the PR, gets checks green, merges, then runs and verifies the repo's post-merge steps (deploy, migration, local update, app build). |
+| [pr-triage](https://github.com/dxbh0517/skill-pr-triage) | Decides in one step what a pull-request wake-up needs (nothing, a CI fix, a rebase, a review fix, or the merge) and acts without spending tokens on noise. |
+| [council](https://github.com/dxbh0517/skill-council) | Several models from different families review the same work in parallel, score it out of 10, and the findings get fixed in bounded rounds. |
+| [feature-audit](https://github.com/dxbh0517/skill-feature-audit) | Goes through every feature of an app and checks each one works end to end, returning a pass/broken/partial table with evidence and fixing small breaks. |
+| [design-pass](https://github.com/dxbh0517/skill-design-pass) | One entry point for improving how a page or app looks: picks the right installed design skills, audits with screenshots, builds within the project's own components, and verifies. |
+| [responsive-qa](https://github.com/dxbh0517/skill-responsive-qa) | Proves a UI change works on phone, tablet, desktop and Safari/WebKit by measuring overflow, clipped content, oversized modals, sticky bars and tap targets. |
 
-## Quick start
+Each repo's README covers triggers, requirements and privacy notes for that
+skill.
+
+## Install
+
+### Hub installer
 
 ```bash
-git clone https://github.com/dxbh0517/skills.git
-cd skills
-./install.sh              # link every skill
-./install.sh ship council # or only the ones you name
+git clone https://github.com/dxbh0517/dxbh-skills.git
+cd dxbh-skills
+./install.sh                    # every public skill
+./install.sh ship council       # only the ones you name
+./install.sh --list             # the catalog and what is installed
+./install.sh --update           # git pull every installed skill repo
+./install.sh --uninstall ship   # remove ship's symlinks
 ```
 
-`install.sh` creates symlinks in:
+Or without cloning this repo:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dxbh0517/dxbh-skills/main/install.sh | bash -s -- ship
+```
+
+The installer needs `git` and `python3`. It clones each skill repo into
+`~/.local/share/dxbh-skills/<repo>` (set `DXBH_SKILLS_HOME` to change that)
+and symlinks the skill folder into:
 
 | Agent | Skills folder |
 | --- | --- |
@@ -64,127 +65,58 @@ cd skills
 | Cursor | `~/.cursor/skills/<name>` |
 | Codex | `~/.codex/skills/<name>` |
 
-It is safe to run more than once. Symlinks it made before are refreshed.
-If a real folder with the same name already exists, the script leaves it
-alone and prints `skip`, so it never overwrites a skill you installed
-another way.
+It is safe to run more than once. An existing symlink with the skill's name
+is repointed to the new checkout, which is how links from the old
+single-repo layout move over. A real folder with that name is left alone
+and reported as `skip`. `--uninstall` removes only symlinks that point into
+the checkout folder and keeps the checkouts.
 
-**Update:** `git pull`. The symlinks point into this checkout, so the
-change shows up right away.
-
-**Uninstall:** remove the symlinks, for example:
+### One skill with `npx skills`
 
 ```bash
-rm ~/.agents/skills/signalbox ~/.claude/skills/signalbox ~/.cursor/skills/signalbox ~/.codex/skills/signalbox
+npx skills add dxbh0517/skill-<name>
 ```
 
-**Use:** start a new agent session and ask for what the skill does
-("orchestrate this: add rate limiting to the API"), or call it by name if your
-agent supports slash commands (`/signalbox`).
+### Use
 
-## How skills are laid out
+Start a new agent session and ask for what the skill does ("ship it",
+"run the council on this plan"), or call it by name if your agent supports
+slash commands (`/signalbox`).
 
-```
-skills/
-└── <name>/
-    ├── SKILL.md          # required: frontmatter + instructions
-    ├── references/       # optional: docs the skill reads on demand
-    └── scripts/          # optional: helpers the skill runs
-```
+## The standard every skill repo follows
 
-`SKILL.md` frontmatter:
+- [kit/CONVENTIONS.md](kit/CONVENTIONS.md): repo layout, `skill.json`
+  metadata, trigger evals, the standalone rule, harness-neutral steps, and
+  CI.
+- [kit/check_skill.py](kit/check_skill.py): the validator each skill repo
+  vendors verbatim as `tools/check_skill.py`.
 
-```yaml
----
-name: my-skill            # matches the folder name
-description: What it does and when to use it, including trigger phrases.
----
+`skills.json` only says where each skill lives:
+
+```json
+{"name": "ship", "repo": "dxbh0517/skill-ship", "path": "skills/ship", "visibility": "public"}
 ```
 
-The `description` decides when the agent picks the skill, so put the
-phrases users will actually type into it. Keep `SKILL.md` to the steps the
-agent always needs, and move tables and templates into `references/` so
-they load only when needed.
-
-## The signalbox skill
-
-Source of truth: [dxbh0517/signalbox](https://github.com/dxbh0517/signalbox).
-The copy in `skills/signalbox` is updated from there. It replaces the old
-`conductor` skill, which only worked inside T3 Code.
-
-The agent you are talking to becomes the orchestrator. It sizes the task,
-writes self-contained briefs, and asks the `signalbox` CLI which model
-should do each phase:
-
-```
-triage ──► plan ──► implement ──► review ──► PR ──► CI ──► merge
-          (route)    (route)     (route, other   (orchestrator stays on
-                                  model family)   the PR until it merges)
-```
-
-- **Live usage.** Reads Claude Code (5h, 7d), Cursor (Auto and named-model
-  pools) and Codex (5h, weekly) limits, and recommends a budget mode:
-  `claude-frugal` (default), `claude-off`, `cursor-frugal`, `survival`, or
-  `balanced`.
-- **Routing ladders** per phase in `scripts/signalbox/routing.toml`. Pools
-  that are out, or whose CLI isn't installed, are skipped.
-- **Works outside T3 Code.** In T3 Code it uses `delegate_task`. In Claude
-  Code, Codex or Cursor, `signalbox delegate` runs the brief on the picked
-  model's CLI and marks a pool out when the child hits a usage limit.
-- **Review by another model family**, a ledger per phase, and the usage the
-  task consumed in the final report.
-
-```bash
-python3 skills/signalbox/scripts/signalbox.py usage            # pools + recommended mode
-python3 skills/signalbox/scripts/signalbox.py route implement  # which model for a phase
-python3 skills/signalbox/scripts/signalbox.py doctor           # CLIs and usage at a glance
-```
-
-## Requirements
-
-- **Any skill:** an agent that loads `SKILL.md` skills (Claude Code,
-  Cursor, or another agent that follows the `~/.agents/skills` convention),
-  plus `bash` for `install.sh`.
-- **signalbox:**
-  - Claude Code, Codex, Cursor or T3 Code, with at least one other provider
-    logged in (Claude Code, Codex, `cursor-agent`, or free OpenCode models).
-  - Python 3.11+ (standard library only).
-  - The GitHub CLI (`gh`), authenticated, for PR and CI work.
-
-- **ship:** `git`, the GitHub CLI (`gh`), and the CLIs for your deploy
-  host and migration tool. `detect.py` needs Python 3.8+ (standard library
-  only). It prints database **provider and host** only, never credentials.
-- **council, design-pass, feature-audit:** multi-model parts use T3 Code's
-  `delegate_task`. They also run with any harness that has subagents.
-- **responsive-qa:** a browser the agent can drive (T3 Code preview tools or
-  Playwright). WebKit checks use `npx playwright` when it is available.
-- **design-pass** routes to third-party design skills such as
-  `impeccable`, `apple-design`, `emil-design-eng`, and
-  `design-taste-frontend`. It uses whichever ones you have installed.
-
-signalbox reads Cursor's login from Linux paths
-(`~/.config/Cursor/...`, `~/.config/cursor/auth.json`). On other systems
-the Cursor reading may show `unknown`. The skill still works and treats
-the pool as `tight`.
-
-## Privacy and security
-
-signalbox reads the login tokens Claude Code
-(`~/.claude/.credentials.json`) and Cursor already keep on your machine,
-and Codex's session logs.
-It sends them only to each vendor's own usage endpoint
-(`api.anthropic.com` and `cursor.com`). Tokens are never printed, logged,
-or written to disk. Cached readings and snapshots in
-`~/.cache/signalbox/` hold only usage percentages, reset times, and the
-Cursor plan type.
-
-To report a vulnerability, see [SECURITY.md](SECURITY.md).
+Display metadata (title, tagline, category, triggers) lives in each repo's
+`skill.json`; the site reads it at build time. The format is defined in
+[schema/skills.schema.json](schema/skills.schema.json) and checked by
+`python3 tools/check_manifest.py`.
 
 ## Contributing
 
-Issues and pull requests are welcome. Read
-[CONTRIBUTING.md](CONTRIBUTING.md) for how to add a skill and what a good
-`SKILL.md` looks like.
+A new skill is a new repo:
+
+1. Create `dxbh0517/skill-<name>` following [kit/CONVENTIONS.md](kit/CONVENTIONS.md),
+   and make `python3 tools/check_skill.py` and its tests pass.
+2. Open a PR here adding it to [`skills.json`](skills.json) and to the table
+   above.
+
+Fixes to an existing skill go to that skill's repo. Changes to the
+installer, catalog or kit go here. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
 
 ## License
 

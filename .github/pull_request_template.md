@@ -1,9 +1,12 @@
 ## What changed
 
 ## How it was tested
-<!-- Agent, prompt used, and what happened. -->
+<!-- Commands run, and for installer changes which agent dirs you checked. -->
 
-- [ ] `python3 -m py_compile skills/*/scripts/*.py` passes
-- [ ] `bash -n install.sh` passes
-- [ ] README skills table updated (new or renamed skills)
+- [ ] `python3 tools/check_manifest.py` passes
+- [ ] `shellcheck install.sh tests/test_install.sh` passes
+- [ ] `bash tests/test_install.sh` passes
+- [ ] README skills table updated (new or renamed skills in `skills.json`)
 - [ ] No tokens, emails, or private paths in the diff
+
+<!-- Changes to a skill itself belong in its repo, dxbh0517/skill-<name>. -->
