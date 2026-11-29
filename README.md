@@ -147,6 +147,7 @@ the fetch first unless `content/generated/catalog.json` is under an hour old.
 | `NEXT_PUBLIC_SITE_URL` | `https://skills.dxbh.dev` | Canonical origin for metadata, sitemap, OG images and JSON-LD |
 | `GITHUB_TOKEN` | unset | Optional; raises the GitHub API rate limit for `pnpm gen`. Never printed |
 | `DXBH_GEN_STRICT` | unset | `1` makes `pnpm gen` fail instead of falling back to the committed fixtures when GitHub can't be reached (CI sets it) |
+| `VERCEL_FORCE_NO_BUILD_CACHE` | `1` on Vercel (production) | Keep it set. On 2026-11-29 a restored Turbopack build cache shipped the previous deploy's CSS chunk for a commit that changed `app/globals.css`; the deploy was green but served stale styles. A full build takes about 20 s |
 
 **How rebuilds work.** The site redeploys when a skill changes:
 [`.github/workflows/rebuild.yml`](.github/workflows/rebuild.yml) runs on a
