@@ -84,9 +84,11 @@ fonts cause no layout shift.
 `public/logo.svg` (also `app/icon.svg` and the generated apple touch icon): the dxbh.dev
 mark (cobalt tile cut on two corners, holding a geometric capital "D") with a small blocky
 "S" for skills outside the tile in the bottom-right notch, where ui.dxbh.dev puts its "UI"
-tag. The S's outer corners are cut at 45° like the D's so it doesn't read as a 5. Two
-patch jacks on the D's stem are joined by an amber cord arcing through its counter, the
-connection motif of the site's patch panel and of the first mark. The mark
+tag. The S's outer corners are cut at 45° like the D's so it doesn't read as a 5. An
+amber patch cord runs inside the D's stroke along its centreline, from a jack at the top
+of the stem round the chamfered bowl to a jack at the bottom: the connection motif of the
+site's patch panel and of the first mark. It is a deeper amber (#d98b16) on the light tile
+so it holds up on the white D at favicon size. The mark
 ties the site to the dxbh family; the page itself keeps the switchboard palette.
 
 ## Checked with
