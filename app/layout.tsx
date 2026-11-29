@@ -18,9 +18,39 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME}: agent skills that hand off to each other`, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  authors: [{ name: "Omar ElShazly", url: "https://www.elshazly.dev/" }],
+  creator: "Omar ElShazly",
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: SITE_NAME, url: "/" },
   twitter: { card: "summary_large_image" },
+};
+
+const personJsonLd = {
+  "@type": "Person",
+  name: "Omar ElShazly",
+  url: "https://www.elshazly.dev/",
+  jobTitle: "Software Developer",
+  description: "Software developer based in Canada and Egypt",
+  homeLocation: [
+    {
+      "@type": "Place",
+      address: { "@type": "PostalAddress", addressCountry: "CA" },
+    },
+    {
+      "@type": "Place",
+      address: { "@type": "PostalAddress", addressCountry: "EG" },
+    },
+  ],
+  sameAs: ["https://github.com/dxbh0517", "https://www.linkedin.com/in/elshazlyomar"],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: SITE_URL,
+  author: personJsonLd,
+  creator: personJsonLd,
 };
 
 export const viewport: Viewport = {
@@ -36,6 +66,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="me" href="https://www.elshazly.dev/" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }}
+        />
       </head>
       <body>
         <a className="skip-link" href="#main">
