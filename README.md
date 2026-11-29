@@ -117,10 +117,9 @@ trigger tester. It is built from each skill repo's files at build time; nothing
 about a skill is copied into this repo by hand. Design decisions are in
 [docs/DESIGN.md](docs/DESIGN.md).
 
-- **Mark:** [`public/logo.svg`](public/logo.svg), a dark slate tile holding a
-  column of three patch jacks, the top and bottom joined by an amber cord and the
-  middle one by a short grey cord (also the `app/icon.svg` favicon and the apple
-  touch icon).
+- **Mark:** [`public/logo.svg`](public/logo.svg), the dxbh.dev cobalt tile and
+  geometric "D" with a small blocky "S" (skills) in the bottom-right notch, like
+  ui.dxbh.dev's "UI" tag (also the `app/icon.svg` favicon and the apple touch icon).
 - **Stack:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, shiki and
   marked for content, vitest and Testing Library for units, Playwright for e2e.
   pnpm 10 and Node 26 (`.nvmrc`), the same toolchain as

@@ -81,9 +81,11 @@ fonts cause no layout shift.
 
 ## The mark
 
-`public/logo.svg` (also `app/icon.svg` and the generated apple touch icon): a dark slate
-tile holding a column of three patch jacks, the top and bottom joined by an amber cord
-and the middle one by a short grey cord. Nothing like dxbh-ui's cobalt "D" tile.
+`public/logo.svg` (also `app/icon.svg` and the generated apple touch icon): the dxbh.dev
+mark (cobalt tile cut on two corners, holding a geometric capital "D") with a small blocky
+"S" for skills outside the tile in the bottom-right notch, where ui.dxbh.dev puts its "UI"
+tag. The S's outer corners are cut at 45° like the D's so it doesn't read as a 5. The mark
+ties the site to the dxbh family; the page itself keeps the switchboard palette.
 
 ## Checked with
 
