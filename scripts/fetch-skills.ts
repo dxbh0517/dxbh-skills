@@ -77,8 +77,18 @@ const github: Source = {
   },
 };
 
+/** Resolves `rel` under `base` and throws if the result escapes it (e.g. `../` in a repo blob path). */
+export function safeJoin(base: string, rel: string): string {
+  const root = path.resolve(base);
+  const target = path.resolve(root, rel);
+  if (target === root || !target.startsWith(root + path.sep)) {
+    throw new Error(`refusing path outside ${root}: ${JSON.stringify(rel)}`);
+  }
+  return target;
+}
+
 function repoDir(base: string, entry: ManifestEntry): string {
-  return path.join(base, entry.repo.split("/")[1]);
+  return safeJoin(base, entry.repo.split("/")[1]);
 }
 
 async function walk(dir: string, prefix = ""): Promise<{ path: string; size: number }[]> {
@@ -100,8 +110,9 @@ export function offline(base: string): Source {
       return walk(repoDir(base, entry));
     },
     async read(entry, _sha, file) {
+      const target = safeJoin(repoDir(base, entry), file);
       try {
-        return await readFile(path.join(repoDir(base, entry), file), "utf8");
+        return await readFile(target, "utf8");
       } catch {
         return null;
       }
@@ -130,6 +141,11 @@ export async function collect(entry: ManifestEntry, src: Source): Promise<{ skil
   };
 
   const prefix = `${entry.path.replace(/\/$/, "")}/`;
+  for (const b of blobs) {
+    if (path.posix.isAbsolute(b.path) || b.path.split(/[\\/]/).some((p) => p === ".." || p === ".")) {
+      throw new Error(`${entry.repo}: refusing blob path ${JSON.stringify(b.path)}`);
+    }
+  }
   const files: SkillFile[] = [];
   for (const b of blobs.filter((b) => b.path.startsWith(prefix))) {
     const rel = b.path.slice(prefix.length);
@@ -160,14 +176,16 @@ export async function collect(entry: ManifestEntry, src: Source): Promise<{ skil
   return { skill, raw };
 }
 
-async function snapshot(entry: ManifestEntry, skill: Skill, raw: Map<string, string>) {
-  const dir = repoDir(FIXTURE_DIR, entry);
+export async function snapshot(base: string, entry: ManifestEntry, skill: Skill, raw: Map<string, string>) {
+  const dir = repoDir(base, entry);
+  // Check every target before touching the disk, so a bad path leaves the old snapshot intact.
+  const targets = [...raw].map(([file, text]) => [safeJoin(dir, file), text] as const);
   await rm(dir, { recursive: true, force: true });
-  for (const [file, text] of raw) {
-    await mkdir(path.dirname(path.join(dir, file)), { recursive: true });
-    await writeFile(path.join(dir, file), text);
+  for (const [target, text] of targets) {
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, text);
   }
-  await writeFile(path.join(dir, COMMIT_FILE), `${JSON.stringify(skill.commit, null, 2)}\n`);
+  await writeFile(safeJoin(dir, COMMIT_FILE), `${JSON.stringify(skill.commit, null, 2)}\n`);
 }
 
 async function main() {
@@ -197,7 +215,7 @@ async function main() {
 
   const results = await Promise.all(entries.map((e) => collect(e, src)));
   if (doSnapshot && !isOffline) {
-    for (let i = 0; i < entries.length; i++) await snapshot(entries[i], results[i].skill, results[i].raw);
+    for (let i = 0; i < entries.length; i++) await snapshot(FIXTURE_DIR, entries[i], results[i].skill, results[i].raw);
   }
 
   const catalog: Catalog = {
@@ -206,7 +224,7 @@ async function main() {
     skills: pruneLinks(results.map((r) => r.skill)),
   };
   await mkdir(OUT_DIR, { recursive: true });
-  await writeFile(path.join(OUT_DIR, "catalog.json"), `${JSON.stringify(catalog)}\n`);
+  await writeFile(safeJoin(OUT_DIR, "catalog.json"), `${JSON.stringify(catalog)}\n`);
   console.log(
     `gen: ${catalog.skills.length} skills from ${catalog.source}${doSnapshot ? " (fixtures refreshed)" : ""} -> content/generated/catalog.json`,
   );

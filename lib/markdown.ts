@@ -2,6 +2,7 @@ import "server-only";
 import { Marked, type Tokens } from "marked";
 import { createCssVariablesTheme, createHighlighter, type Highlighter } from "shiki";
 import { fileHref } from "./search";
+import { safeHref } from "./url";
 
 const theme = createCssVariablesTheme({ name: "dxbh", variablePrefix: "--code-", fontStyle: true });
 
@@ -115,8 +116,9 @@ export async function renderMarkdown(src: string, opts: RenderOptions = {}): Pro
         const level = Math.min(6, depth + offset);
         return `<h${level} id="${id}"><a class="anchor" href="#${id}">${html}</a></h${level}>\n`;
       },
-      link({ href, title, tokens }: Tokens.Link) {
+      link({ href: rawHref, title, tokens }: Tokens.Link) {
         const text = this.parser.parseInline(tokens);
+        const href = safeHref(rawHref);
         let target = href;
         const external = /^[a-z][a-z0-9+.-]*:/i.test(href);
         if (!external && !href.startsWith("#") && opts.skill) {
@@ -126,14 +128,14 @@ export async function renderMarkdown(src: string, opts: RenderOptions = {}): Pro
         } else if (!external && !href.startsWith("#") && !href.startsWith("/") && opts.linkBase) {
           target = `${opts.linkBase.replace(/\/$/, "")}/${href}`;
         }
-        const safe = /^(javascript|data|vbscript):/i.test(target) ? "#" : target;
+        const safe = safeHref(target);
         const t = title ? ` title="${escapeHtml(title)}"` : "";
         const rel = /^https?:/i.test(safe) ? ` rel="noopener noreferrer"` : "";
         return `<a href="${escapeHtml(safe)}"${t}${rel}>${text}</a>`;
       },
       image({ href, text }: Tokens.Image) {
         // Remote images are not mirrored at build time; show their alt text as a link instead.
-        return `<a href="${escapeHtml(href)}" rel="noopener noreferrer">${escapeHtml(text || href)}</a>`;
+        return `<a href="${escapeHtml(safeHref(href))}" rel="noopener noreferrer">${escapeHtml(text || href)}</a>`;
       },
       table(token: Tokens.Table) {
         const head = token.header

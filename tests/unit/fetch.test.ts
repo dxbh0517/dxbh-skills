@@ -1,9 +1,9 @@
 // @vitest-environment node
-import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { collect, offline } from "@/scripts/fetch-skills";
+import { collect, offline, safeJoin, snapshot, type Source } from "@/scripts/fetch-skills";
 
 async function fixture(): Promise<string> {
   const dir = await mkdtemp(path.join(os.tmpdir(), "dxbh-fixture-"));
@@ -53,5 +53,53 @@ describe("collect (offline source)", () => {
       expect(skill.files[0].path).toBe("SKILL.md");
       expect(skill.meta.triggers.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("path traversal", () => {
+  const entry = { name: "demo", repo: "dxbh0517/skill-demo", path: "skills/demo", visibility: "public" as const };
+
+  it("safeJoin rejects paths that leave the base dir", () => {
+    expect(safeJoin("/out", "a/b.md")).toBe(path.resolve("/out/a/b.md"));
+    expect(() => safeJoin("/out", "../evil")).toThrow(/outside/);
+    expect(() => safeJoin("/out", "a/../../evil")).toThrow(/outside/);
+    expect(() => safeJoin("/out", "/etc/passwd")).toThrow(/outside/);
+    expect(() => safeJoin("/out", "")).toThrow(/outside/);
+  });
+
+  it("collect refuses a ../ blob path from the offline fixture", async () => {
+    const dir = await fixture();
+    const base = offline(dir);
+    const src: Source = {
+      ...base,
+      list: async (e, sha) => [...(await base.list(e, sha)), { path: "skills/demo/../../../escape.txt", size: 4 }],
+    };
+    await expect(collect(entry, src)).rejects.toThrow(/refusing blob path/);
+  });
+
+  it("offline read refuses a ../ path", async () => {
+    const dir = await fixture();
+    await expect(offline(dir).read(entry, "deadbeef", "../../escape.txt")).rejects.toThrow(/outside/);
+  });
+
+  it("snapshot refuses to write outside the output dir and writes nothing", async () => {
+    const dir = await fixture();
+    const out = await mkdtemp(path.join(os.tmpdir(), "dxbh-out-"));
+    const { skill } = await collect(entry, offline(dir));
+    const raw = new Map([
+      ["skill.json", "{}"],
+      ["../../escape.txt", "pwned"],
+    ]);
+    await expect(snapshot(out, entry, skill, raw)).rejects.toThrow(/outside/);
+    expect(await readdir(out)).toEqual([]);
+    expect(await readdir(path.dirname(out))).not.toContain("escape.txt");
+  });
+
+  it("snapshot writes normal files inside the output dir", async () => {
+    const dir = await fixture();
+    const out = await mkdtemp(path.join(os.tmpdir(), "dxbh-out-"));
+    const { skill, raw } = await collect(entry, offline(dir));
+    await snapshot(out, entry, skill, raw);
+    expect((await readdir(path.join(out, "skill-demo"))).sort()).toContain("skill.json");
   });
 });

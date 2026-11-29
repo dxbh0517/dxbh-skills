@@ -26,6 +26,26 @@ export function buildSearchIndex(skills: Skill[]): SearchItem[] {
   return items;
 }
 
+/**
+ * The file path for a `[...path]` route. generateStaticParams returns the raw path
+ * segments; Next (16.4) percent-encodes them and hands the page the encoded form, both
+ * at build and at request time, so each segment is decoded exactly once here (a literal
+ * `%41` in a filename arrives as `%2541` and comes back as `%41`). A segment that is
+ * not valid percent-encoding is kept as-is instead of throwing.
+ */
+export function filePathFromParams(parts: string[]): string {
+  return parts
+    .map((p) => {
+      try {
+        return decodeURIComponent(p);
+      } catch {
+        return p;
+      }
+    })
+    .join("/");
+}
+
+/** Link to a file in the browser; each segment is percent-encoded once, as Next encodes the static params. */
 export function fileHref(name: string, path: string): string {
   return `/skills/${name}/files/${path.split("/").map(encodeURIComponent).join("/")}`;
 }

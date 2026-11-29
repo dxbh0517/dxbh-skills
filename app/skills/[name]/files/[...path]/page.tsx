@@ -5,26 +5,24 @@ import { CopyButton } from "@/components/copy-button";
 import { FileTree } from "@/components/file-tree";
 import { getSkill, getSkills } from "@/lib/catalog";
 import { highlightCode, langForPath, renderMarkdown } from "@/lib/markdown";
+import { fileHref, filePathFromParams } from "@/lib/search";
 
 export const dynamicParams = false;
 
+// Raw segments: Next encodes them itself (see filePathFromParams).
 export function generateStaticParams() {
   return getSkills().flatMap((s) => s.files.map((f) => ({ name: s.name, path: f.path.split("/") })));
 }
 
-function decode(parts: string[]): string {
-  return parts.map((p) => decodeURIComponent(p)).join("/");
-}
-
 export async function generateMetadata({ params }: PageProps<"/skills/[name]/files/[...path]">): Promise<Metadata> {
   const { name, path } = await params;
-  const file = decode(path);
+  const file = filePathFromParams(path);
   const skill = getSkill(name);
   if (!skill) return {};
   return {
     title: `${file} in ${skill.meta.title}`,
     description: `${file} from the ${skill.meta.title} skill (${skill.repo}).`,
-    alternates: { canonical: `/skills/${name}/files/${path.join("/")}` },
+    alternates: { canonical: fileHref(name, file) },
   };
 }
 
@@ -35,7 +33,7 @@ function formatSize(bytes: number): string {
 export default async function FilePage({ params }: PageProps<"/skills/[name]/files/[...path]">) {
   const { name, path } = await params;
   const skill = getSkill(name);
-  const filePath = decode(path);
+  const filePath = filePathFromParams(path);
   const file = skill?.files.find((f) => f.path === filePath);
   if (!skill || !file) notFound();
 
