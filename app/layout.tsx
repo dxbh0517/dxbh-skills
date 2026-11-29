@@ -41,7 +41,11 @@ const personJsonLd = {
       address: { "@type": "PostalAddress", addressCountry: "EG" },
     },
   ],
-  sameAs: ["https://github.com/dxbh0517", "https://www.linkedin.com/in/elshazlyomar"],
+  sameAs: [
+    "https://github.com/dxbh0517",
+    "https://www.linkedin.com/in/elshazlyomar",
+    "https://moments.photos",
+  ],
 };
 
 const websiteJsonLd = {
@@ -67,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="me" href="https://www.elshazly.dev/" />
+        <link rel="me" href="https://moments.photos" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }}
