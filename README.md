@@ -12,6 +12,14 @@ website at **[skills.dxbh.dev](https://skills.dxbh.dev)**.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Skills: 7](https://img.shields.io/badge/skills-7-brightgreen.svg)
 
+[![signalbox](https://skills.sh/b/dxbh0517/skill-signalbox)](https://skills.sh/dxbh0517/skill-signalbox)
+[![ship](https://skills.sh/b/dxbh0517/skill-ship)](https://skills.sh/dxbh0517/skill-ship)
+[![pr-triage](https://skills.sh/b/dxbh0517/skill-pr-triage)](https://skills.sh/dxbh0517/skill-pr-triage)
+[![council](https://skills.sh/b/dxbh0517/skill-council)](https://skills.sh/dxbh0517/skill-council)
+[![feature-audit](https://skills.sh/b/dxbh0517/skill-feature-audit)](https://skills.sh/dxbh0517/skill-feature-audit)
+[![design-pass](https://skills.sh/b/dxbh0517/skill-design-pass)](https://skills.sh/dxbh0517/skill-design-pass)
+[![responsive-qa](https://skills.sh/b/dxbh0517/skill-responsive-qa)](https://skills.sh/dxbh0517/skill-responsive-qa)
+
 - [Skills](#skills)
 - [Install](#install)
 - [The standard every skill repo follows](#the-standard-every-skill-repo-follows)
