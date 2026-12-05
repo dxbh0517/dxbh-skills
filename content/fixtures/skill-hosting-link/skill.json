@@ -1,0 +1,29 @@
+{
+  "name": "hosting-link",
+  "title": "Hosting Link",
+  "tagline": "Hosting project linked to the repo, production gated on CI, staging and per-env secrets.",
+  "category": "setup",
+  "version": "1.0.0",
+  "harnesses": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "t3-code"
+  ],
+  "requires": [
+    "git",
+    "vercel, netlify, wrangler, flyctl or render CLI"
+  ],
+  "works_with": [
+    "new-project",
+    "data-provision",
+    "release-flow",
+    "quality-gates"
+  ],
+  "triggers": [
+    "create the Vercel project",
+    "link this repo to Vercel",
+    "gate production on CI",
+    "add a staging environment"
+  ]
+}

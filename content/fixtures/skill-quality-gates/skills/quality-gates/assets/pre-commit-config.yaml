@@ -1,0 +1,22 @@
+# .pre-commit-config.yaml: for Python-first repos.
+# Install: pre-commit install --hook-type pre-commit --hook-type pre-push
+# Update pinned revs with: pre-commit autoupdate
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.0              # run `pre-commit autoupdate`
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: check
+        name: typecheck + tests (same as CI)
+        entry: just check     # or: make check / uv run pytest
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

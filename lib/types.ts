@@ -4,6 +4,7 @@ export const CATEGORIES = [
   "review",
   "design",
   "qa",
+  "setup",
   "ops",
   "content",
   "meta",

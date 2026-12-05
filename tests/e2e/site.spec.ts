@@ -6,22 +6,22 @@ test.describe("home", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Agent skills, patched together.");
     await expect(page.getByLabel("Install every skill")).toContainText("install.sh | bash");
     const cards = page.locator("#skills article.card");
-    await expect(cards).toHaveCount(7);
+    await expect(cards).toHaveCount(22);
     await expect(page.locator("#skills .category h3").first()).toHaveText("Orchestration");
 
     const panel = page.locator(".hero .panel-svg:visible");
     await expect(panel).toHaveCount(1);
-    await expect(panel.locator("a.node")).toHaveCount(7);
-    // Signalbox, the most connected skill, is lit before any hover.
+    await expect(panel.locator("a.node")).toHaveCount(22);
+    // New Project, the most connected skill, is lit before any hover.
     await expect(panel).toHaveClass(/has-active/);
-    await expect(panel.locator('a.node[data-node="signalbox"]')).toHaveClass(/\bon\b/);
+    await expect(panel.locator('a.node[data-node="new-project"]')).toHaveClass(/\bon\b/);
     await panel.locator('a.node[data-node="ship"]').hover();
     expect(await panel.locator("path.cord.on").count()).toBeGreaterThan(0);
     for (const edge of await panel.locator("path.cord.on").evaluateAll((els) => els.map((e) => e.getAttribute("data-edge")))) {
       expect(edge).toContain("ship");
     }
     await page.mouse.move(0, 0);
-    await expect(panel.locator('a.node[data-node="signalbox"]')).toHaveClass(/\bon\b/);
+    await expect(panel.locator('a.node[data-node="new-project"]')).toHaveClass(/\bon\b/);
 
     await page.locator(".hero .edge-list summary").click();
     await expect(page.locator(".hero .edge-list li").first()).toBeVisible();
@@ -105,7 +105,7 @@ test.describe("search palette", () => {
     await page.keyboard.press("ControlOrMeta+k");
     const box = page.getByRole("combobox", { name: /search/i });
     await expect(box).toBeFocused();
-    await box.fill("detect");
+    await box.fill("detect.py");
     await expect(page.getByRole("option").first()).toContainText("ship/scripts/detect.py");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/skills\/ship\/files\/scripts\/detect\.py$/);

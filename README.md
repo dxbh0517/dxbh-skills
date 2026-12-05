@@ -2,7 +2,8 @@
 
 The catalog and installer for dxbh agent skills: skills for Claude Code,
 Codex, Cursor, T3 Code and other agents that read `SKILL.md`, focused on
-multi-model orchestration and getting work all the way to merged.
+multi-model orchestration, getting work all the way to merged, and setting
+up projects so local, preview, staging and production stay apart.
 
 Each skill lives in its own repo, `dxbh0517/skill-<name>`, and works on its
 own. This repo lists them in [`skills.json`](skills.json), installs them,
@@ -10,7 +11,7 @@ holds the [kit](kit/CONVENTIONS.md) every skill repo follows, and builds the
 website at **[skills.dxbh.dev](https://skills.dxbh.dev)**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Skills: 7](https://img.shields.io/badge/skills-7-brightgreen.svg)
+![Skills: 22](https://img.shields.io/badge/skills-22-brightgreen.svg)
 
 [![signalbox](https://skills.sh/b/dxbh0517/skill-signalbox)](https://skills.sh/dxbh0517/skill-signalbox)
 [![ship](https://skills.sh/b/dxbh0517/skill-ship)](https://skills.sh/dxbh0517/skill-ship)
@@ -39,6 +40,21 @@ website at **[skills.dxbh.dev](https://skills.dxbh.dev)**.
 | [feature-audit](https://github.com/dxbh0517/skill-feature-audit) | Goes through every feature of an app and checks each one works end to end, returning a pass/broken/partial table with evidence and fixing small breaks. |
 | [design-pass](https://github.com/dxbh0517/skill-design-pass) | One entry point for improving how a page or app looks: picks the right installed design skills, audits with screenshots, builds within the project's own components, and verifies. |
 | [responsive-qa](https://github.com/dxbh0517/skill-responsive-qa) | Proves a UI change works on phone, tablet, desktop and Safari/WebKit by measuring overflow, clipped content, oversized modals, sticky bars and tap targets. |
+| [new-project](https://github.com/dxbh0517/skill-new-project) | Start a project right on day one: folder, repo, hosting, data and links, from your profile. |
+| [conventions-profile](https://github.com/dxbh0517/skill-conventions-profile) | One file with your project defaults, detected from your repos; the new-project skills read it. |
+| [repo-create](https://github.com/dxbh0517/skill-repo-create) | Local repo in the right folder plus a GitHub or GitLab repo with your settings, created once. |
+| [hosting-link](https://github.com/dxbh0517/skill-hosting-link) | Hosting project linked to the repo, production gated on CI, staging and per-env secrets. |
+| [data-provision](https://github.com/dxbh0517/skill-data-provision) | Database and cache per environment: production protected, previews isolated, local stays local. |
+| [conventions-sync](https://github.com/dxbh0517/skill-conventions-sync) | Apply your shared templates to a repo and find drift later; works on new and existing repos. |
+| [project-bootstrap](https://github.com/dxbh0517/skill-project-bootstrap) | Pinned versions, one package manager, a task contract, local services, a database per worktree. |
+| [environment-model](https://github.com/dxbh0517/skill-environment-model) | Local, preview, staging, production: each with its own data, and nothing reaching prod by accident. |
+| [secrets-hygiene](https://github.com/dxbh0517/skill-secrets-hygiene) | One home per secret, env validation, production guards for local tools, scanning and rotation. |
+| [quality-gates](https://github.com/dxbh0517/skill-quality-gates) | Real checks in git hooks, one cheap CI job, and a production gate without paid branch protection. |
+| [release-flow](https://github.com/dxbh0517/skill-release-flow) | Gated promotion, staging, gradual rollout, rollback, expand/contract migrations, rehearsed drills. |
+| [infra-audit](https://github.com/dxbh0517/skill-infra-audit) | Read-only inventory of what runs where, which environments share data, and ranked findings. |
+| [project-doctor](https://github.com/dxbh0517/skill-project-doctor) | Pass/fail checklist of a project against your profile, with a fix command per failure. |
+| [project-registry](https://github.com/dxbh0517/skill-project-registry) | One clone per repo, a layout by audience, tiers, a registry file, and safe moves and archiving. |
+| [workspace-cleanup](https://github.com/dxbh0517/skill-workspace-cleanup) | Dry-run-first cleanup of worktrees, branches, duplicate clones and Docker that never loses work. |
 
 Each repo's README covers triggers, requirements and privacy notes for that
 skill.

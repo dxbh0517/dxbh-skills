@@ -1,0 +1,22 @@
+{
+  "should_trigger": [
+    "my code folder is a mess of 40 repos, organise it",
+    "make a registry of all my projects with where they're hosted and what database they use",
+    "which of my projects need staging and which are dormant? sort them into tiers",
+    "archive the repos I haven't touched in a year",
+    "rename my clone folders to match the github repo names without breaking worktrees",
+    "I keep editing the wrong clone of the same project",
+    "where should client projects vs my own products live on disk",
+    "move all my repos to a shorter path with no spaces"
+  ],
+  "should_not_trigger": [
+    "delete stale worktrees to free disk space",
+    "audit my vercel and neon setup for risks",
+    "set up mise in this repo",
+    "make a README for this project",
+    "create a new next.js project",
+    "list my github issues",
+    "organise the imports in this file",
+    "split this monorepo into packages"
+  ]
+}

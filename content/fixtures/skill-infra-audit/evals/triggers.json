@@ -1,0 +1,22 @@
+{
+  "should_trigger": [
+    "audit everything I have on vercel, neon and upstash and tell me what's risky",
+    "which of my projects' preview environments share a database with production?",
+    "make an inventory of what's deployed where across github, vercel and supabase",
+    "review my infrastructure and give me the top 5 problems",
+    "what cloud resources am I paying for that nothing uses?",
+    "check if my production databases are protected and backed up",
+    "I inherited 15 client projects, map their hosting and data before I touch anything",
+    "find any project whose local env files point at production"
+  ],
+  "should_not_trigger": [
+    "give this one app's previews their own database branch",
+    "check every feature in the app works",
+    "security review of this pull request",
+    "set up CI for this repo",
+    "clean up the worktrees on my machine",
+    "seo audit of my site",
+    "rotate the leaked api key",
+    "deploy to production"
+  ]
+}

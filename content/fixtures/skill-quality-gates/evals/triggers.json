@@ -1,0 +1,23 @@
+{
+  "should_trigger": [
+    "add pre-commit hooks for lint, format and secret scanning to this repo",
+    "husky stopped running after I added lefthook, what's going on",
+    "github actions is using too many minutes on my private repos, make CI minimal",
+    "I'm on the free github plan with no branch protection. how do I stop broken code reaching prod?",
+    "make vercel wait for the CI check before promoting production",
+    "run playwright from my machine against this PR's vercel preview, it's behind deployment protection",
+    "add a check that fails if prisma schema changes without a migration",
+    "set up gitlab ci with one cheap job for merge requests",
+    "replace dependabot with renovate grouped weekly so it doesn't spam PRs"
+  ],
+  "should_not_trigger": [
+    "open a PR for this and merge it once checks pass",
+    "review the CI failure on PR 42 and fix it",
+    "set up staging and canary releases on fly.io",
+    "rotate the leaked github token",
+    "pin node 24 and pnpm 10 in this repo with mise tasks",
+    "clean up merged local branches",
+    "write e2e tests for the checkout flow",
+    "add rate limiting to the login endpoint"
+  ]
+}

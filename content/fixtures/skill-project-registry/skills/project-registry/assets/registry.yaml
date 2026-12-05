@@ -1,0 +1,15 @@
+# registry.yaml: machine-readable registry. Names, URLs and ids only; never credentials.
+code_root: <code-root>
+projects:
+  - name: example-app
+    tier: A                      # A product | B client/internal | C oss/personal | D dormant
+    path: products/example-app   # relative to code_root
+    repo: <host>/<owner>/example-app
+    status: active               # active | maintenance | archived
+    for: own product
+    production_url: https://example.com
+    hosting: { provider: <host>, project: example-app }
+    environments:
+      production: { database: "<provider> <project> main", cache: "<provider> prod" }
+      preview:    { database: "branch per preview", cache: "nonprod, prefix per branch" }
+      local:      { database: "local container, per worktree", cache: "local redis" }

@@ -1,0 +1,21 @@
+# .gitlab-ci.yml: one verify job for merge requests and the default branch. No secrets.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+verify:
+  image: node:24-slim          # match the pinned runtime; python:3.13-slim, golang:1.25, rust:1
+  interruptible: true
+  timeout: 10m
+  cache:
+    key: { files: [pnpm-lock.yaml] }
+    paths: [.pnpm-store]
+  before_script:
+    - corepack enable
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm typecheck
+    - pnpm lint
+    - pnpm test:unit

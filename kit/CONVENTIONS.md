@@ -39,7 +39,7 @@ skill-<name>/
 }
 ```
 
-- `category`: one of `orchestration`, `pr-flow`, `review`, `design`, `qa`, `ops`, `content`, `meta`.
+- `category`: one of `orchestration`, `pr-flow`, `review`, `design`, `qa`, `setup`, `ops`, `content`, `meta`.
 - `works_with`: other dxbh skill names this one hands off to or is driven by (feeds the site's workflow graph). Optional at runtime: the skill must still work without them.
 - `triggers`: 2–6 short phrases a user actually types.
 

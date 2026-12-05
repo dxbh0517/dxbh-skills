@@ -1,0 +1,29 @@
+{
+  "name": "quality-gates",
+  "title": "Quality Gates",
+  "tagline": "Real checks in git hooks, one cheap CI job, and a production gate without paid branch protection.",
+  "category": "qa",
+  "version": "1.0.0",
+  "harnesses": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "t3-code"
+  ],
+  "requires": [
+    "git",
+    "sh"
+  ],
+  "works_with": [
+    "project-bootstrap",
+    "release-flow",
+    "ship"
+  ],
+  "triggers": [
+    "add pre-commit hooks",
+    "minimal CI",
+    "CI is eating my minutes",
+    "gate production on CI",
+    "run e2e against the preview"
+  ]
+}

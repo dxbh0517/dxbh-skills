@@ -1,0 +1,30 @@
+{
+  "name": "infra-audit",
+  "title": "Infra Audit",
+  "tagline": "Read-only inventory of what runs where, which environments share data, and ranked findings.",
+  "category": "ops",
+  "version": "1.0.0",
+  "harnesses": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "t3-code"
+  ],
+  "requires": [
+    "git",
+    "sh",
+    "provider CLIs or MCP servers (read-only)"
+  ],
+  "works_with": [
+    "environment-model",
+    "secrets-hygiene",
+    "release-flow",
+    "project-registry"
+  ],
+  "triggers": [
+    "audit my hosting",
+    "what's deployed where",
+    "which environments share a database",
+    "review my infrastructure"
+  ]
+}
