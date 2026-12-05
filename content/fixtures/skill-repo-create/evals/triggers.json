@@ -1,0 +1,22 @@
+{
+  "should_trigger": [
+    "create the github repo for this new project: private, squash only, topics tier-product",
+    "push this freshly scaffolded app to a new GitHub repo with my usual settings",
+    "set up the repo settings like my others: delete branches on merge, renovate, security updates",
+    "scaffold a next.js app in ~/code/products/acme and init git on main",
+    "make the gitlab project for this and protect main",
+    "init a new repo for this library with MIT license and a README development section",
+    "create the remote repo and add a ruleset since it's public",
+    "the new repo needs a PR template, editorconfig and the right .gitignore"
+  ],
+  "should_not_trigger": [
+    "create the vercel project for this repo",
+    "add branch protection to my 30 existing repos",
+    "review this pull request",
+    "start a new project from scratch with db and hosting",
+    "my lefthook hooks aren't running in worktrees",
+    "archive old repos I don't use",
+    "sync the CI template into this repo",
+    "open a PR for this change and merge it"
+  ]
+}

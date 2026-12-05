@@ -1,0 +1,30 @@
+# .github/workflows/verify.yml: the only routine CI job. No secrets, no deploys.
+# Integration tests and E2E run locally (pre-push) and against previews.
+# The host's production gate (or a separate deploy job) waits for this job's name.
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]          # the default branch
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Pin by SHA; let Renovate/Dependabot bump these. Look up a tag's SHA with:
+      #   gh api repos/actions/checkout/git/ref/tags/<tag> --jq .object.sha
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Toolchain from mise.toml. Without mise use actions/setup-node (node-version-file),
+      # actions/setup-python (python-version-file), actions/setup-go (go-version-file).
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: pnpm install --frozen-lockfile        # uv sync --locked | go mod download | cargo fetch --locked
+      - run: pnpm typecheck && pnpm lint && pnpm test:unit

@@ -1,7 +1,7 @@
 # skills.dxbh.dev design
 
 The owner set the direction: a precise "operations console / switchboard" feel for a
-catalog of orchestration and routing skills, distinct from ui.dxbh.dev, with strong
+catalog of orchestration, routing and project-setup skills, distinct from ui.dxbh.dev, with strong
 monospace for commands and triggers, a restrained palette with one signal accent,
 dense but calm layout, light and dark themes, and reduced motion honoured. This file
 records the specifics chosen inside that direction and why.
@@ -11,7 +11,7 @@ records the specifics chosen inside that direction and why.
 The catalog is a switchboard. Every skill is a jack; every `works_with` link in a
 skill's `skill.json` is a patch cord. The workflow graph is drawn as that patch
 panel (rows of jacks, cords looping out to the right), it sits beside the hero, and
-hovering or focusing a skill lights its cords in the signal colour; on the home page Signalbox, the most connected skill, is lit by default and unlit cords recede to a faint trace. The same panel
+hovering or focusing a skill lights its cords in the signal colour; on the home page the most connected skill (New Project since the project-setup skills were added) is lit by default and unlit cords recede to a faint trace. The same panel
 reappears on each skill page with that skill's cords lit ("Where it plugs in").
 
 Why an arc diagram rather than a node-link layout: it is deterministic from the data

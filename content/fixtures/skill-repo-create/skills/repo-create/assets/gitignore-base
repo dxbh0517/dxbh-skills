@@ -1,0 +1,16 @@
+# --- added by repo-create: keep below the generator's own entries ---
+# env files: only examples are committed
+.env
+.env.*
+!.env.example
+!.env.sample
+# hosting CLIs' local link state
+.vercel
+.netlify
+.wrangler
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+# local scratch (the setup log itself in .project/ is committed)
+.project/tmp/

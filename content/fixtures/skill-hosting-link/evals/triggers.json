@@ -1,0 +1,22 @@
+{
+  "should_trigger": [
+    "create the Vercel project for acme-notes in my team and link this folder",
+    "connect this repo to vercel, node 24, framework next, production branch main",
+    "gate production on the verify check since I'm on github free",
+    "add a staging custom environment that tracks the staging branch",
+    "set up netlify for this new site with deploy previews protected",
+    "add the domain notes.example.com to the vercel project",
+    "turn on deployment protection and an automation bypass so playwright can hit previews",
+    "set a different BETTER_AUTH_SECRET per environment on vercel"
+  ],
+  "should_not_trigger": [
+    "deploy this change to production now",
+    "provision a neon database for this app",
+    "my preview deployments use the prod database across all projects, audit it",
+    "set up migrations on deploy with expand/contract",
+    "roll back production",
+    "create the github repo",
+    "why is my vercel build failing",
+    "start a brand new project with everything"
+  ]
+}

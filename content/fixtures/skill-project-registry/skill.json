@@ -1,0 +1,28 @@
+{
+  "name": "project-registry",
+  "title": "Project Registry",
+  "tagline": "One clone per repo, a layout by audience, tiers, a registry file, and safe moves and archiving.",
+  "category": "ops",
+  "version": "1.0.0",
+  "harnesses": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "t3-code"
+  ],
+  "requires": [
+    "git",
+    "sh"
+  ],
+  "works_with": [
+    "workspace-cleanup",
+    "infra-audit",
+    "project-bootstrap"
+  ],
+  "triggers": [
+    "organise my projects folder",
+    "make a project registry",
+    "archive old repos",
+    "which projects need staging"
+  ]
+}

@@ -22,7 +22,7 @@ export default function Home() {
           <div>
             <h1 id="hero-title">Agent skills, patched together.</h1>
             <p className="lede">
-              {n} SKILL.md skills for Claude Code, Codex, Cursor and T3 Code. Each plans, ships, reviews or checks work,
+              {n} SKILL.md skills for Claude Code, Codex, Cursor and T3 Code. Each sets up, plans, ships, reviews or checks work,
               then hands off.
             </p>
             <div className="install">

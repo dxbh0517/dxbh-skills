@@ -42,6 +42,96 @@
       "repo": "dxbh0517/skill-responsive-qa",
       "path": "skills/responsive-qa",
       "visibility": "public"
+    },
+    {
+      "name": "new-project",
+      "repo": "dxbh0517/skill-new-project",
+      "path": "skills/new-project",
+      "visibility": "public"
+    },
+    {
+      "name": "conventions-profile",
+      "repo": "dxbh0517/skill-conventions-profile",
+      "path": "skills/conventions-profile",
+      "visibility": "public"
+    },
+    {
+      "name": "repo-create",
+      "repo": "dxbh0517/skill-repo-create",
+      "path": "skills/repo-create",
+      "visibility": "public"
+    },
+    {
+      "name": "hosting-link",
+      "repo": "dxbh0517/skill-hosting-link",
+      "path": "skills/hosting-link",
+      "visibility": "public"
+    },
+    {
+      "name": "data-provision",
+      "repo": "dxbh0517/skill-data-provision",
+      "path": "skills/data-provision",
+      "visibility": "public"
+    },
+    {
+      "name": "conventions-sync",
+      "repo": "dxbh0517/skill-conventions-sync",
+      "path": "skills/conventions-sync",
+      "visibility": "public"
+    },
+    {
+      "name": "project-bootstrap",
+      "repo": "dxbh0517/skill-project-bootstrap",
+      "path": "skills/project-bootstrap",
+      "visibility": "public"
+    },
+    {
+      "name": "environment-model",
+      "repo": "dxbh0517/skill-environment-model",
+      "path": "skills/environment-model",
+      "visibility": "public"
+    },
+    {
+      "name": "secrets-hygiene",
+      "repo": "dxbh0517/skill-secrets-hygiene",
+      "path": "skills/secrets-hygiene",
+      "visibility": "public"
+    },
+    {
+      "name": "quality-gates",
+      "repo": "dxbh0517/skill-quality-gates",
+      "path": "skills/quality-gates",
+      "visibility": "public"
+    },
+    {
+      "name": "release-flow",
+      "repo": "dxbh0517/skill-release-flow",
+      "path": "skills/release-flow",
+      "visibility": "public"
+    },
+    {
+      "name": "infra-audit",
+      "repo": "dxbh0517/skill-infra-audit",
+      "path": "skills/infra-audit",
+      "visibility": "public"
+    },
+    {
+      "name": "project-doctor",
+      "repo": "dxbh0517/skill-project-doctor",
+      "path": "skills/project-doctor",
+      "visibility": "public"
+    },
+    {
+      "name": "project-registry",
+      "repo": "dxbh0517/skill-project-registry",
+      "path": "skills/project-registry",
+      "visibility": "public"
+    },
+    {
+      "name": "workspace-cleanup",
+      "repo": "dxbh0517/skill-workspace-cleanup",
+      "path": "skills/workspace-cleanup",
+      "visibility": "public"
     }
   ]
 }

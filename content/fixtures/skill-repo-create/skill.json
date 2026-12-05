@@ -1,0 +1,29 @@
+{
+  "name": "repo-create",
+  "title": "Repo Create",
+  "tagline": "Local repo in the right folder plus a GitHub or GitLab repo with your settings, created once.",
+  "category": "setup",
+  "version": "1.0.0",
+  "harnesses": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "t3-code"
+  ],
+  "requires": [
+    "git",
+    "gh or glab",
+    "node>=20 (for the planner)"
+  ],
+  "works_with": [
+    "new-project",
+    "conventions-sync",
+    "quality-gates"
+  ],
+  "triggers": [
+    "create the repo",
+    "push this to a new GitHub repo",
+    "set up repo settings like my others",
+    "scaffold an app in my products folder"
+  ]
+}

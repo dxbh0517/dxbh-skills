@@ -6,6 +6,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   review: "Review",
   design: "Design",
   qa: "QA",
+  setup: "Project setup",
   ops: "Ops",
   content: "Content",
   meta: "Meta",
@@ -17,7 +18,8 @@ export const CATEGORY_BLURB: Record<Category, string> = {
   review: "Several model families read the same work.",
   design: "Makes a page look designed, then proves it.",
   qa: "Checks what shipped actually works.",
-  ops: "Runs and repairs what is deployed.",
+  setup: "Starts a project wired up right, from one profile.",
+  ops: "Keeps environments, secrets, releases and folders in order.",
   content: "Writes and formats what gets published.",
   meta: "Skills about skills.",
 };

@@ -119,6 +119,8 @@ kbd { display: inline-flex; align-items: center; min-width: 1.5em; justify-conte
 .hero .install-note { font-size: var(--text-sm); color: var(--color-muted); }
 .hero .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
 @media (max-width: 64rem) { .hero .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
+/* The panel grows a row per skill; keep the pitch at the top and in view beside it. */
+@media (min-width: 64.0625rem) { .hero .container { align-items: start; } .hero .container > div:first-child { position: sticky; top: calc(4rem + var(--space-xl)); padding-top: var(--space-xl); } }
 
 /* ---------- patch panel ---------- */
 .panel-figure { margin: 0; min-width: 0; }
