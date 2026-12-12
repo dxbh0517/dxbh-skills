@@ -147,8 +147,8 @@ about a skill is copied into this repo by hand. Design decisions are in
   (also the `app/icon.svg` favicon and the apple touch icon).
 - **Stack:** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, shiki and
   marked for content, vitest and Testing Library for units, Playwright for e2e.
-  pnpm 12 and Node 26 (`.nvmrc`), the same toolchain as
-  [dxbh-ui](https://github.com/dxbh0517/dxbh-ui).
+  pnpm 12 and Node 26 (`.nvmrc`); dxbh-ui uses the same Node version.
+  See [dxbh-ui](https://github.com/dxbh0517/dxbh-ui).
 - **Static:** every page, OG image, `llms.txt`, `llms-full.txt`, `sitemap.xml` and
   `robots.txt` is generated at build time; there are no runtime GitHub calls.
 
