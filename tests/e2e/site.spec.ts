@@ -97,6 +97,13 @@ test.describe("file browser", () => {
     await expect(page).toHaveURL(/\/files\/SKILL\.md$/);
     await expect(page.locator(".doc .prose")).toBeVisible();
   });
+
+  test("file pages are noindex, skill pages stay indexable", async ({ page }) => {
+    await page.goto("/skills/ship/files/SKILL.md");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await page.goto("/skills/ship");
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  });
 });
 
 test.describe("search palette", () => {
@@ -172,6 +179,7 @@ test.describe("agents and SEO", () => {
     expect(full).toContain("name: signalbox");
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).toContain("/skills/responsive-qa");
+    expect(sitemap).not.toContain("/files/");
     expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap:");
     expect((await request.get("/skills/ship/opengraph-image")).headers()["content-type"]).toContain("image/png");
   });

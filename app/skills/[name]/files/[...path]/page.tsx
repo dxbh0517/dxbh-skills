@@ -23,6 +23,9 @@ export async function generateMetadata({ params }: PageProps<"/skills/[name]/fil
     title: `${file} in ${skill.meta.title}`,
     description: `${file} from the ${skill.meta.title} skill (${skill.repo}).`,
     alternates: { canonical: fileHref(name, file) },
+    // Raw file views copy content that already lives on GitHub and the skill page,
+    // so keep them out of the index and let Google crawl through to the skill pages.
+    robots: { index: false, follow: true },
   };
 }
 
